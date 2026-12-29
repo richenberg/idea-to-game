@@ -25,7 +25,7 @@ What players **do** matters more than what they say. "Kinda nice" usually means 
 - **Adjust:** there is one good moment. Expand it, cut the rest and test again.
 - **Change:** nothing worked after 2 or 3 rounds. Return to stage 3 with what you learned. Say that this is a normal, cheap result, not failure.
 
-Record it in `docs/STATE.md`.
+Record it in `_docs/STATE.md`.
 
 ## Stage 10: Juice session
 
@@ -76,7 +76,7 @@ These are starting values: tune them by playing. Follow the visual and sound bib
 5. Build a **vertical slice**: a short stretch with final art, sound and juice. It shows the real cost of the rest.
 6. Recalculate the schedule from that cost and cut if needed.
 
-**Every session:** read `docs/STATE.md`, do one task, test, commit, update the state and name the next step.
+**Every session:** read `_docs/STATE.md`, do one task, test, commit, update the state and name the next step.
 
 **New idea midway:** praise it if it's good, write it under "Later" and return to the task. It enters the MVP only if something of similar size leaves.
 

@@ -58,7 +58,7 @@ Start calmly: "this is normal, and nothing is lost if we have a save point."
 | Gets slower over time | Objects not removed or disposed, repeated listeners |
 | Faster on some PCs | Movement tied to frames instead of time |
 | No sound | Browsers require a click or key before playing audio |
-| AI undoes earlier work | Long conversation: update `docs/STATE.md` and start a new one |
+| AI undoes earlier work | Long conversation: update `_docs/STATE.md` and start a new one |
 
 ## Teach a better request
 

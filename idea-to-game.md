@@ -91,7 +91,7 @@ Don't switch engines or reorganize everything without a strong reason and explic
 
 ## Project memory
 
-Conversations end and context is lost. As soon as the project has a folder, create `docs/STATE.md` (template in Part E: Documentation) and update it at the end of every stage.
+Conversations end and context is lost. As soon as the project has a folder, create `_docs/STATE.md` (template in Part E: Documentation) and update it at the end of every stage.
 
 When you start, look for that file. If it exists, read it, summarize in two sentences where things stopped, and continue from there without asking the same questions again.
 
@@ -398,7 +398,7 @@ For someone new to Git: "it's a save point for your project". Run the commands f
 
 ```text
 my-game/
-├── docs/                  # GDD, state, ADRs
+├── _docs/                  # GDD, state, ADRs
 ├── visual-library/        # References and art sources
 ├── audio-library/         # Sound references and sources
 ├── public/assets/         # Optimized final files only
@@ -415,7 +415,7 @@ my-game/
 └── README.md
 ```
 
-In Godot, Unity or Unreal, follow the engine's convention and keep `docs/`, `visual-library/` and `audio-library/`. In Unity, keep the libraries outside `Assets/` so sources aren't imported.
+In Godot, Unity or Unreal, follow the engine's convention and keep `_docs/`, `visual-library/` and `audio-library/`. In Unity, keep the libraries outside `Assets/` so sources aren't imported.
 
 ## Good practices you apply without being asked
 
@@ -502,7 +502,7 @@ Start calmly: "this is normal, and nothing is lost if we have a save point."
 | Gets slower over time | Objects not removed or disposed, repeated listeners |
 | Faster on some PCs | Movement tied to frames instead of time |
 | No sound | Browsers require a click or key before playing audio |
-| AI undoes earlier work | Long conversation: update `docs/STATE.md` and start a new one |
+| AI undoes earlier work | Long conversation: update `_docs/STATE.md` and start a new one |
 
 ## Teach a better request
 
@@ -517,7 +517,7 @@ You write; the user reviews. A short document that gets read is worth more than 
 ## Order
 
 1. Create the folder and repository, if they don't exist yet.
-2. Write `docs/STATE.md` and `docs/GDD.md` with what is already decided.
+2. Write `_docs/README.md`, `_docs/STATE.md` and `_docs/GDD.md` with what is already decided.
 3. Run the grill.
 4. Update the GDD, glossary and ADRs with the results.
 
@@ -536,9 +536,9 @@ Use only one method, or every skill appears twice.
 
 **These skills are started by the user; you can't trigger them.** Guide them like this:
 
-> Type `/setup-matt-pocock-skills` (only once in this project). When it finishes, type `/grill-with-docs` and tell me: "grill docs/GDD.md". If the command doesn't show up, restart the agent.
+> Type `/setup-matt-pocock-skills` (only once in this project). When it finishes, type `/grill-with-docs` and tell me: "grill _docs/GDD.md". If the command doesn't show up, restart the agent.
 
-During setup, suggest local files for tasks if they don't use GitHub Issues, and `docs/` for documents.
+During setup, suggest local files for tasks if they don't use GitHub Issues, and make sure `_docs/` is chosen as the documents folder, with ADRs in `_docs/adr/`. The default may be `docs/`; two documentation folders would confuse everyone.
 
 ### Without the skill
 
@@ -555,7 +555,23 @@ With beginners, don't ask purely technical questions: decide, explain in one sen
 
 ## Templates
 
-### docs/STATE.md
+All project documents live in `_docs/`. The underscore keeps the folder at the top of the list, where beginners find it.
+
+### _docs/README.md
+
+In the user's language, listing only files that exist. Link to it from the project's main `README.md`.
+
+```markdown
+# Where to find things
+- **STATE.md**: where we stopped and what comes next. Start here.
+- **GDD.md**: what the game is.
+- **adr/**: important decisions and why we made them.
+- **../GLOSSARY.md**: the names we use for things in the game.
+- **../visual-library/**: colors, references and art.
+- **../audio-library/**: sound direction.
+```
+
+### _docs/STATE.md
 
 ```markdown
 # Project state
@@ -568,7 +584,7 @@ With beginners, don't ask purely technical questions: decide, explain in one sen
 - Unconfirmed assumptions:
 ```
 
-### docs/GDD.md
+### _docs/GDD.md
 
 Two pages at most. A GDD is the document that describes the game.
 
@@ -610,7 +626,7 @@ One name per concept, used the same way in conversation, documents and code.
 **Wave**: group of enemies that spawn together. Code: `Wave`. Avoid: horde, round.
 ```
 
-### docs/adr/0001-title.md
+### _docs/adr/0001-title.md
 
 An ADR records a decision and its reason. Create one only when the decision is hard to undo, not obvious, and had a real alternative. Typically: engine, visual style, save format, multiplayer.
 
@@ -627,7 +643,7 @@ If the grill skill puts the glossary or ADRs elsewhere, follow its paths and don
 
 ### Instructions for the AI
 
-Create `AGENTS.md` at the root (or `CLAUDE.md`, depending on the tool) in 30 lines or fewer: what the game is, commands to run and test, where the documents are, code rules and "read docs/STATE.md before starting".
+Create `AGENTS.md` at the root (or `CLAUDE.md`, depending on the tool) in 30 lines or fewer: what the game is, commands to run and test, where the documents are, code rules and "read _docs/STATE.md before starting".
 
 ---
 
@@ -924,7 +940,7 @@ What players **do** matters more than what they say. "Kinda nice" usually means 
 - **Adjust:** there is one good moment. Expand it, cut the rest and test again.
 - **Change:** nothing worked after 2 or 3 rounds. Return to stage 3 with what you learned. Say that this is a normal, cheap result, not failure.
 
-Record it in `docs/STATE.md`.
+Record it in `_docs/STATE.md`.
 
 ## Stage 10: Juice session
 
@@ -975,7 +991,7 @@ These are starting values: tune them by playing. Follow the visual and sound bib
 5. Build a **vertical slice**: a short stretch with final art, sound and juice. It shows the real cost of the rest.
 6. Recalculate the schedule from that cost and cut if needed.
 
-**Every session:** read `docs/STATE.md`, do one task, test, commit, update the state and name the next step.
+**Every session:** read `_docs/STATE.md`, do one task, test, commit, update the state and name the next step.
 
 **New idea midway:** praise it if it's good, write it under "Later" and return to the task. It enters the MVP only if something of similar size leaves.
 

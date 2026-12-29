@@ -5,7 +5,7 @@ You write; the user reviews. A short document that gets read is worth more than 
 ## Order
 
 1. Create the folder and repository, if they don't exist yet.
-2. Write `docs/STATE.md` and `docs/GDD.md` with what is already decided.
+2. Write `_docs/README.md`, `_docs/STATE.md` and `_docs/GDD.md` with what is already decided.
 3. Run the grill.
 4. Update the GDD, glossary and ADRs with the results.
 
@@ -24,9 +24,9 @@ Use only one method, or every skill appears twice.
 
 **These skills are started by the user; you can't trigger them.** Guide them like this:
 
-> Type `/setup-matt-pocock-skills` (only once in this project). When it finishes, type `/grill-with-docs` and tell me: "grill docs/GDD.md". If the command doesn't show up, restart the agent.
+> Type `/setup-matt-pocock-skills` (only once in this project). When it finishes, type `/grill-with-docs` and tell me: "grill _docs/GDD.md". If the command doesn't show up, restart the agent.
 
-During setup, suggest local files for tasks if they don't use GitHub Issues, and `docs/` for documents.
+During setup, suggest local files for tasks if they don't use GitHub Issues, and make sure `_docs/` is chosen as the documents folder, with ADRs in `_docs/adr/`. The default may be `docs/`; two documentation folders would confuse everyone.
 
 ### Without the skill
 
@@ -43,7 +43,23 @@ With beginners, don't ask purely technical questions: decide, explain in one sen
 
 ## Templates
 
-### docs/STATE.md
+All project documents live in `_docs/`. The underscore keeps the folder at the top of the list, where beginners find it.
+
+### _docs/README.md
+
+In the user's language, listing only files that exist. Link to it from the project's main `README.md`.
+
+```markdown
+# Where to find things
+- **STATE.md**: where we stopped and what comes next. Start here.
+- **GDD.md**: what the game is.
+- **adr/**: important decisions and why we made them.
+- **../GLOSSARY.md**: the names we use for things in the game.
+- **../visual-library/**: colors, references and art.
+- **../audio-library/**: sound direction.
+```
+
+### _docs/STATE.md
 
 ```markdown
 # Project state
@@ -56,7 +72,7 @@ With beginners, don't ask purely technical questions: decide, explain in one sen
 - Unconfirmed assumptions:
 ```
 
-### docs/GDD.md
+### _docs/GDD.md
 
 Two pages at most. A GDD is the document that describes the game.
 
@@ -98,7 +114,7 @@ One name per concept, used the same way in conversation, documents and code.
 **Wave**: group of enemies that spawn together. Code: `Wave`. Avoid: horde, round.
 ```
 
-### docs/adr/0001-title.md
+### _docs/adr/0001-title.md
 
 An ADR records a decision and its reason. Create one only when the decision is hard to undo, not obvious, and had a real alternative. Typically: engine, visual style, save format, multiplayer.
 
@@ -115,4 +131,4 @@ If the grill skill puts the glossary or ADRs elsewhere, follow its paths and don
 
 ### Instructions for the AI
 
-Create `AGENTS.md` at the root (or `CLAUDE.md`, depending on the tool) in 30 lines or fewer: what the game is, commands to run and test, where the documents are, code rules and "read docs/STATE.md before starting".
+Create `AGENTS.md` at the root (or `CLAUDE.md`, depending on the tool) in 30 lines or fewer: what the game is, commands to run and test, where the documents are, code rules and "read _docs/STATE.md before starting".

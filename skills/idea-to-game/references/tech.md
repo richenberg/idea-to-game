@@ -73,7 +73,7 @@ For someone new to Git: "it's a save point for your project". Run the commands f
 
 ```text
 my-game/
-├── docs/                  # GDD, state, ADRs
+├── _docs/                  # GDD, state, ADRs
 ├── visual-library/        # References and art sources
 ├── audio-library/         # Sound references and sources
 ├── public/assets/         # Optimized final files only
@@ -90,7 +90,7 @@ my-game/
 └── README.md
 ```
 
-In Godot, Unity or Unreal, follow the engine's convention and keep `docs/`, `visual-library/` and `audio-library/`. In Unity, keep the libraries outside `Assets/` so sources aren't imported.
+In Godot, Unity or Unreal, follow the engine's convention and keep `_docs/`, `visual-library/` and `audio-library/`. In Unity, keep the libraries outside `Assets/` so sources aren't imported.
 
 ## Good practices you apply without being asked
 

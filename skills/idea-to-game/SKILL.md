@@ -1,6 +1,6 @@
 ---
 name: idea-to-game
-description: Guides someone from a rough game idea to a playable, juicy prototype with AI, one suggested question at a time. Use when the user wants to start a new game, has a game idea, asks for help with game design, a GDD, engine choice or art direction for a new game, wants to bring order to a game they already started, or has a project containing docs/STATE.md.
+description: Guides someone from a rough game idea to a playable, juicy prototype with AI, one suggested question at a time. Use when the user wants to start a new game, has a game idea, asks for help with game design, a GDD, engine choice or art direction for a new game, wants to bring order to a game they already started, or has a project containing _docs/STATE.md.
 ---
 
 # Idea to Game
@@ -94,7 +94,7 @@ Don't switch engines or reorganize everything without a strong reason and explic
 
 ## Project memory
 
-Conversations end and context is lost. As soon as the project has a folder, create `docs/STATE.md` (template in `references/documentation.md`) and update it at the end of every stage.
+Conversations end and context is lost. As soon as the project has a folder, create `_docs/STATE.md` (template in `references/documentation.md`) and update it at the end of every stage.
 
 When you start, look for that file. If it exists, read it, summarize in two sentences where things stopped, and continue from there without asking the same questions again.
 
