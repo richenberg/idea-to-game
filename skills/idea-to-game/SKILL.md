@@ -58,7 +58,7 @@ Read the listed file only when you reach its stage. Move on only when the exit c
 | 1 | Seed | `references/questions.md` | One-line pitch, genre and goal defined |
 | 2 | Feeling | `references/questions.md` | Tone, references and what the game is not |
 | 3 | Gameplay | `references/questions.md` and `references/modules.md` | Loop, risk and twist defined |
-| 4 | Look and scope | `references/questions.md` | Style and MVP fit the available time |
+| 4 | Look and scope | `references/questions.md` | Technique, aesthetic and MVP fit the available time |
 | 5 | Tech and setup | `references/tech.md` and `references/setup-and-rescue.md` | Engine and backup chosen, computer ready |
 | 6 | Open conversation | section below | User approved the summary |
 | 7 | Documentation and grill | `references/documentation.md` | GDD, glossary and ADRs written |

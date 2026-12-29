@@ -8,7 +8,7 @@ You propose, the user reacts. Beginners can say "I like it" or "I don't" when th
 
 ## Step 1: Direction
 
-Present 3 clearly different directions that fit the tone and the available time. For each: a name, the mood in one sentence, 5 colors and the production cost. Show them visually when you can, with an HTML sample page or generated images.
+Start from the technique, aesthetic and intensity chosen in stage 4. Present 3 clearly different directions within them that fit the available time. For each: a name, the mood in one sentence, 5 colors and the production cost. Show them visually when you can, with an HTML sample page or generated images.
 
 They pick one or mix. Ask what they liked most and what bothered them.
 
@@ -51,6 +51,7 @@ Fill it in yourself and ask for approval. Save as `visual-library/BIBLE.md`.
 ## Effects
 - Style: pixel | flat shapes | soft | realistic
 - Color and duration of impact, explosion, smoke and glow:
+- Violence: none | cartoon | moderate | gore, and what is never shown:
 
 ## Motion
 - Fast and springy | heavy | smooth

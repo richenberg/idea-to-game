@@ -63,7 +63,7 @@
 
 **★ 17. Team and time.** Solo or with whom? How many **real** hours per week? What can they already do?
 
-**★ 18. Visual style.** Recommend based on camera, tone and skills.
+**★ 18. Art technique.** How is the art made? Recommend based on camera, tone and skills.
 
 | Style | Good when | Watch out |
 |---|---|---|
@@ -78,9 +78,36 @@
 - "I want it to look like [famous game]": identify the appeal (proportion, color, light) and propose an original version.
 - Realistic and solo: disagree and offer stylized with good lighting.
 
-**★ 19. MVP.** The smallest version that already shows the fun: one level, one enemy, one full cycle. Propose it yourself and list everything left out under "later".
+**★ 19. Aesthetic.** What should it look like? Technique and aesthetic are separate choices: pixel art can be gothic or candy-colored. Offer 3 or 4 that fit the tone, and show images or color samples when you can.
 
-**20. Budget and assets.** What will be made, bought, AI-generated or taken from free packs. Remind them to keep the license of every item.
+| Aesthetic | Usually brings |
+|---|---|
+| Colorful and cheerful | Saturated palette, round shapes, bright light |
+| Pastel and cozy | Soft colors, low contrast, warm light |
+| Gothic | Black, deep red and purple, pointed shapes, candlelight |
+| Dark and gritty | Muted colors, worn materials, heavy shadow |
+| Neon or cyberpunk | Dark background, few glowing colors |
+| Retro | Limited palette, look of a specific era |
+| Minimalist | Few shapes, two or three colors, empty space |
+| Surreal | Strange proportions, unexpected color combinations |
+
+- Suggest one unusual combination too, such as cute characters in a gothic world.
+- Ask for one thing they do **not** want to see.
+- This is a starting point; the Visual Library turns it into 3 concrete directions.
+
+**★ 20. Intensity.** How far do violence, gore and scares go? Skip if the game clearly has none.
+1. **None:** enemies vanish or fall asleep.
+2. **Cartoon:** stars, smoke, colored splashes.
+3. **Moderate:** some blood, no detail.
+4. **Gore:** explicit blood and dismemberment.
+
+- Recommend the lowest level that still delivers the main feeling: it widens the audience and costs less art.
+- Explain that gore and other mature content raise the age rating and may limit stores, ads and videos. Check the current rules.
+- If gore is central, suggest an option to reduce it.
+
+**★ 21. MVP.** The smallest version that already shows the fun: one level, one enemy, one full cycle. Propose it yourself and list everything left out under "later".
+
+**22. Budget and assets.** What will be made, bought, AI-generated or taken from free packs. Remind them to keep the license of every item.
 
 **Feasibility check.** Add up honest estimates for the MVP, double them and divide by weekly hours. If it exceeds the deadline, or about 3 months for a first game, cut before continuing and show what you would cut.
 
