@@ -25,7 +25,7 @@ Then type `/idea-to-game`, or just say "I want to make a game".
 1. **Design:** pitch, genre, feeling, camera, core loop, risk and twist
 2. **Scope and tech:** art style, MVP, engine, tools, backup and computer setup
 3. **Documentation:** short GDD, a grill session to find holes, and decision records
-4. **Visual Library and sound:** palette, style anchors, HUD, prompts, logo and sound direction
+4. **Visual Library and sound:** palette, style anchors, HUD, logo, sound direction and a page of ready-to-copy image prompts
 5. **Prototype:** ugly on purpose, to find out whether it's fun
 6. **Juice and production:** impact, sound and motion, then small tasks
 

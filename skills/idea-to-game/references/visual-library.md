@@ -91,36 +91,13 @@ Generate or assemble them with the tools they have. Without tools: simple shapes
 
 Iterate until approved, then **stop changing the anchors**. Every new asset is generated with the anchor image attached, not from text alone.
 
-## Step 4: Prompt recipes
+## Step 4: Prompt board
 
-Save them in `visual-library/PROMPTS.md`, filled in with this game's bible. Always attach the anchor and change only the subject.
+Read `references/prompt-board.md` and make `visual-library/prompts.html`: a page with one card per image, the finished prompt to copy, what to attach, the file name and an approval checkbox. The user generates the images in their favorite tool, such as Nano Banana, without writing a single prompt.
 
-```text
-CHARACTER
-[base prompt]. [who, one striking trait, clothing]. Full body, neutral pose,
-arms away from the body, [front | side] view, plain background, even light.
-Match the proportions, palette and outline of the attached image.
-
-PROP
-[base prompt]. A single [object], centered, three-quarter view, plain background,
-no cast shadow. Same scale and level of detail as the attached image.
-
-ENVIRONMENT
-[base prompt]. [place], [time of day], [game camera]. Clear empty area where
-gameplay happens, less contrast in the background than on characters.
-
-ICON
-[base prompt]. Icon of [item], one simple shape, thick silhouette, readable at 32 px,
-no text, plain background.
-
-TEXTURE
-[base prompt]. Seamless tileable texture of [material], top view, even light,
-no shadows, no focal point.
-```
+Make it as soon as the bible is approved, starting with the anchors from step 3. Add the other cards after step 6 defines the inventory.
 
 - For 3D generation, use the character image in a neutral pose as the source.
-- One subject per request. If the result misses, change one part of the prompt at a time.
-- Don't use names of living artists, brands or other games' characters.
 - Real transparency, exact pixel grids and perfect tiling often need correction after generation. Check them.
 
 ## Step 5: Logo
@@ -169,7 +146,7 @@ Statuses: placeholder → in review → approved. Only approved assets go to `pu
 ```text
 visual-library/
 ├── BIBLE.md
-├── PROMPTS.md
+├── prompts.html    # Prompt board: open in the browser
 ├── INVENTORY.md
 ├── refs/          # Approved anchors and references
 ├── palette/       # Palette as .hex, .png or .gpl
@@ -187,6 +164,7 @@ A gate is a stopping point: no approval, no passage. Include the sound direction
 
 - [ ] The direction fits the game's main feeling
 - [ ] Palette defined, with a role for each color
+- [ ] Prompt board made, with the anchors marked as approved
 - [ ] Anchors approved, including the scene with HUD
 - [ ] Player and danger readable at real size and in grayscale
 - [ ] Scale, pivot and file format defined

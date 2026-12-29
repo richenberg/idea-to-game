@@ -55,6 +55,7 @@ In the user's language, listing only files that exist. Link to it from the proje
 - **GDD.md**: what the game is.
 - **adr/**: important decisions and why we made them.
 - **../GLOSSARY.md**: the names we use for things in the game.
+- **../visual-library/prompts.html**: open in the browser to generate the game's images.
 - **../visual-library/**: colors, references and art.
 - **../audio-library/**: sound direction.
 ```

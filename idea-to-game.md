@@ -59,10 +59,10 @@ Use the listed part, further down in this file, when you reach its stage. Move o
 | 5 | Tech and setup | Part C: Tech and Part D: Setup and rescue | Engine and backup chosen, computer ready |
 | 6 | Open conversation | section below | User approved the summary |
 | 7 | Documentation and grill | Part E: Documentation | GDD, glossary and ADRs written |
-| 8 | Visual Library and sound | Part F: Visual Library and Part G: Sound | Gate 1 approved by the user |
-| 9 | Prototype | Part H: Prototype and juice | Someone played it and a decision was made |
-| 10 | Juice | Part H: Prototype and juice | The main action feels good on its own |
-| 11 | Production | Part H: Prototype and juice | Small, prioritized task list |
+| 8 | Visual Library and sound | Part F: Visual Library and Part H: Sound | Gate 1 approved by the user |
+| 9 | Prototype | Part I: Prototype and juice | Someone played it and a decision was made |
+| 10 | Juice | Part I: Prototype and juice | The main action feels good on its own |
+| 11 | Production | Part I: Prototype and juice | Small, prioritized task list |
 
 If something breaks at any stage, read Part D: Setup and rescue.
 
@@ -567,6 +567,7 @@ In the user's language, listing only files that exist. Link to it from the proje
 - **GDD.md**: what the game is.
 - **adr/**: important decisions and why we made them.
 - **../GLOSSARY.md**: the names we use for things in the game.
+- **../visual-library/prompts.html**: open in the browser to generate the game's images.
 - **../visual-library/**: colors, references and art.
 - **../audio-library/**: sound direction.
 ```
@@ -740,36 +741,13 @@ Generate or assemble them with the tools they have. Without tools: simple shapes
 
 Iterate until approved, then **stop changing the anchors**. Every new asset is generated with the anchor image attached, not from text alone.
 
-## Step 4: Prompt recipes
+## Step 4: Prompt board
 
-Save them in `visual-library/PROMPTS.md`, filled in with this game's bible. Always attach the anchor and change only the subject.
+Read Part G: Prompt board and make `visual-library/prompts.html`: a page with one card per image, the finished prompt to copy, what to attach, the file name and an approval checkbox. The user generates the images in their favorite tool, such as Nano Banana, without writing a single prompt.
 
-```text
-CHARACTER
-[base prompt]. [who, one striking trait, clothing]. Full body, neutral pose,
-arms away from the body, [front | side] view, plain background, even light.
-Match the proportions, palette and outline of the attached image.
-
-PROP
-[base prompt]. A single [object], centered, three-quarter view, plain background,
-no cast shadow. Same scale and level of detail as the attached image.
-
-ENVIRONMENT
-[base prompt]. [place], [time of day], [game camera]. Clear empty area where
-gameplay happens, less contrast in the background than on characters.
-
-ICON
-[base prompt]. Icon of [item], one simple shape, thick silhouette, readable at 32 px,
-no text, plain background.
-
-TEXTURE
-[base prompt]. Seamless tileable texture of [material], top view, even light,
-no shadows, no focal point.
-```
+Make it as soon as the bible is approved, starting with the anchors from step 3. Add the other cards after step 6 defines the inventory.
 
 - For 3D generation, use the character image in a neutral pose as the source.
-- One subject per request. If the result misses, change one part of the prompt at a time.
-- Don't use names of living artists, brands or other games' characters.
 - Real transparency, exact pixel grids and perfect tiling often need correction after generation. Check them.
 
 ## Step 5: Logo
@@ -818,7 +796,7 @@ Statuses: placeholder → in review → approved. Only approved assets go to `pu
 ```text
 visual-library/
 ├── BIBLE.md
-├── PROMPTS.md
+├── prompts.html    # Prompt board: open in the browser
 ├── INVENTORY.md
 ├── refs/          # Approved anchors and references
 ├── palette/       # Palette as .hex, .png or .gpl
@@ -832,10 +810,11 @@ Names: lowercase, no spaces or accents, `type_name_state_number`, such as `enemy
 
 ## Gate 1
 
-A gate is a stopping point: no approval, no passage. Include the sound direction from Part G: Sound. Show this summary:
+A gate is a stopping point: no approval, no passage. Include the sound direction from Part H: Sound. Show this summary:
 
 - [ ] The direction fits the game's main feeling
 - [ ] Palette defined, with a role for each color
+- [ ] Prompt board made, with the anchors marked as approved
 - [ ] Anchors approved, including the scene with HUD
 - [ ] Player and danger readable at real size and in grayscale
 - [ ] Scale, pivot and file format defined
@@ -854,7 +833,77 @@ If the inventory doesn't fit the time, reduce quantity before quality: one enemy
 
 ---
 
-# Part G: Sound
+# Part G: Prompt board
+
+A page the user opens in the browser, with one card per image the game needs: what it is for, what to attach, the finished prompt with a copy button, the file name and an approval checkbox. They generate each image in the tool of their choice and see progress. Nobody has to write a prompt.
+
+Make it for every game that uses AI-generated images. If you can generate images yourself, offer to, and still make the board: it keeps the prompts and the order.
+
+## Making it
+
+1. Finish the style bible first. The board only repeats decisions already made.
+2. Copy the template in Part J of this file to `visual-library/prompts.html` in the project. Don't rewrite it from scratch.
+3. Edit only the colors and font in `:root` and the block between the EDIT marks: texts in the user's language, palette, fixed blocks, and `BOARD`. Replace every `[bracket]`.
+4. Set `lang` on the `<html>` tag, open the page to check it, and tell the user how to open it (double-click the file).
+
+If you can't create files, give the same cards in the chat, one group at a time.
+
+## What goes in
+
+Take the list from the MVP inventory in Part F: Visual Library. Suggested order:
+
+1. **Style anchors:** hero from all sides, then size lineup with hero, enemies and objects side by side.
+2. **Target scene** in the game's camera.
+3. **MVP characters:** poses for the hero, then one sheet per enemy.
+4. **World:** ground, main building or obstacle, props.
+5. **Interface:** one complete screen, then loose pieces, then icons.
+6. **Effects.**
+7. **Later:** everything outside the MVP, in its own phase. Write these prompts only when the first group is approved, because the style may still change.
+
+Start with 5 to 15 cards. A wall of 60 makes people quit.
+
+Each card has:
+- **title** and **use:** plain words saying what the image is for in the game;
+- **file:** the inventory name without extension, such as `refs/hero-anchor`. When the user saves the image with that name, it appears on the card;
+- **attach:** the approved image to copy the style from. Every card has one except the first anchor;
+- **prompt:** only the subject. The template adds style, colors, background and format.
+
+## Writing the prompts
+
+- Write in English and in full sentences. Describe what should appear, more than what shouldn't.
+- **Same words, same character.** Put each character's description in a constant and reuse it. Never paraphrase it.
+- **Sheets with a fixed count:** "four views in one row, same scale, not overlapping" or "eight icons in a grid of four columns and two rows".
+- **Separable background:** plain and flat, for anything that will be cut out or modeled. Save glow, blur and mist for scenes.
+- **Protect the gameplay:** reserve the danger color, ask for low-contrast ground and for silhouettes readable at small size.
+- **Growth, damage or rarity:** ask for all the states in one image, so they match.
+- **Season, night or variation:** use `edit` on the approved scene instead of generating again.
+- **Interface:** ask for a mockup over a blurred game scene, with empty text areas. Asking for loose pieces on gray first tends to come out flat. Real text is added in the game.
+- Avoid descriptions that match a famous character, and never name brands, games or living artists.
+
+## Using it with an image generator
+
+Any generator that accepts reference images works. Ask which one they use and check its current limits.
+
+**Nano Banana (Google Gemini):** a good suggestion for beginners, because it understands plain sentences, takes several reference images and edits an existing image by instruction.
+- Attach one or two approved images rather than all of them, and say what each is for: "first image: character; second image: scene style".
+- Set the aspect ratio in the app when it offers the option, and keep it in the prompt too.
+- To fix a detail, ask for the change on the same image instead of starting over. If it drifts after several edits, start a new chat with the anchor attached.
+
+**Midjourney, ChatGPT, Stable Diffusion, Flux and others:** same board. Adapt the aspect ratio and reference format to the tool.
+
+Transparent background varies by tool and plan. If it isn't available, keep the plain background and remove it later.
+
+## Keeping it alive
+
+- The checkboxes are saved only in the user's browser; you can't see them. The button at the bottom copies the approved list: ask them to paste it, or check which files exist and ask what they approved.
+- Then set `ok: true` on those cards, update `INVENTORY.md`, and write the next group.
+- When an image comes out wrong, ask what bothers them, fix the prompt **in the board** and say what you changed. Fix it in the fixed block if the same mistake would repeat on other cards.
+- After two bad attempts on the same card, simplify the subject or split it in two.
+- If an anchor changes, warn which approved images no longer match.
+
+---
+
+# Part H: Sound
 
 Sound is cheap and changes how a game feels more than almost anything else. Define the direction now; produce the sounds in the juice session.
 
@@ -913,7 +962,7 @@ Record source and license of each sound in `audio-library/INVENTORY.md`.
 
 ---
 
-# Part H: Prototype and juice
+# Part I: Prototype and juice
 
 ## Stage 9: Prototype
 
@@ -1004,3 +1053,177 @@ These are starting values: tune them by playing. Follow the visual and sound bib
 - [ ] Current store rules checked, including AI-generated content and age rating
 - [ ] No key or password in the project
 - [ ] Page with a short video that shows the loop in the first seconds
+
+---
+
+# Part J: Prompt board template
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prompt board</title>
+<style>
+/* EDIT: use the game's own palette and font. Keep text readable. */
+:root{--bg:#22252e;--card:#2e323e;--deep:#191b22;--line:#4b5163;--ink:#f6f3ea;--soft:#c3c6d1;--accent:#f2c14e;--on-accent:#22252e;--ok:#2f4437;--font:system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--font)}
+.w{max-width:1160px;margin:auto;padding:0 max(16px,4vw)}
+header{background:var(--deep);padding:32px 0}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.1;margin:0}
+h2{font-size:clamp(23px,4vw,30px);line-height:1.15;margin:0}
+h3{font-size:18px;line-height:1.3;margin:0}
+p{margin:8px 0 0;max-width:66ch}ol{padding-left:22px;max-width:66ch}
+.phase{background:var(--deep);padding:26px 0;margin-top:40px}
+section{padding-top:32px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+nav a{display:flex;align-items:center;min-height:44px;padding:0 14px;border:2px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin-top:16px;align-items:start}
+article{background:var(--card);border-radius:14px;padding:18px}
+article.ok{background:var(--ok)}
+article img{display:block;width:100%;height:auto;border-radius:10px;margin-bottom:14px}
+article p{color:var(--soft);font-size:15px}
+article b{color:var(--ink)}
+code{overflow-wrap:anywhere}
+button{font:700 16px var(--font);min-height:48px;padding:0 18px;border:0;border-radius:10px;background:var(--accent);color:var(--on-accent);cursor:pointer}
+article button{width:100%;margin-top:14px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+summary{display:list-item;padding:10px 0;cursor:pointer;color:var(--accent)}
+pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 var(--font);background:var(--deep);border-radius:8px;padding:12px;user-select:text}
+label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+input{width:22px;height:22px;margin:0;accent-color:var(--accent);flex:none}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-top:16px}
+.pal i{display:block;height:56px;border-radius:10px;border:1px solid var(--line)}
+.pal span{display:block;font-size:14px;margin-top:4px}
+footer{padding:40px 0 56px}
+</style>
+</head>
+<body>
+<header><div class="w"><h1 id="title"></h1><p id="intro"></p><ol id="steps"></ol></div></header>
+<main id="board"></main>
+<section class="w"><h2 id="palTitle"></h2><div class="pal" id="pal"></div></section>
+<footer class="w"><p id="reportHelp"></p><p><button type="button" id="report"></button></p></footer>
+<script>
+/* ===== EDIT FROM HERE. Everything on screen is in the user's language; prompts stay in English. ===== */
+const GAME = "My game";
+const TEXT = {
+  title: "Visual library prompts",
+  intro: "The style is decided. Each card makes one image.",
+  steps: ["Copy the prompt from the next card.", "In your image generator, attach the image named in Attach.", "Save the result with the file name on the card, in this same folder.", "Like it? Mark it as approved. If not, tell the AI what bothers you."],
+  attach: "Attach", saveAs: "Save as", copy: "Copy prompt", copied: "Copied!", manual: "Select and copy below",
+  see: "See prompt", approved: "Approved image", count: "{a} of {b} approved", palette: "Palette",
+  reportHelp: "When you finish a group, copy the list and paste it in the conversation with the AI.",
+  report: "Copy approved list", none: "Nothing approved yet"
+};
+const PALETTE = [["Player", "#4A78B0"], ["Danger", "#D9263E"], ["Reward", "#F2CF5B"], ["Ground", "#9A6A45"]];
+
+// Fixed blocks, written once and added to every prompt of the matching kind.
+const STYLE = "Style: [technique, shapes, level of detail, outline, material]. Original design, not based on any existing game.";
+const RULES = "Color palette: [hex codes with roles]. [Color] is reserved for danger. Mood: [three words]. [Intensity limits]. Lighting: soft key light from the upper left.";
+const PLAIN = "Background: plain flat light gray #D8D8D8, no scenery, no cast shadow on the background, everything in sharp focus.";
+const NOTEXT = "No text, letters, numbers, labels, watermark or logo.";
+const REF = "Match the style, proportions, colors and level of detail of the attached image exactly.";
+const VIEWS = {
+  sheet: "Seen at eye level with no perspective distortion.",
+  world: "Seen from the game camera: [camera and angle]."
+};
+// Exact descriptions, reused word for word so characters stay the same.
+const HERO = "[hero: age, body, proportions in heads, face, clothing with colors, one striking trait]";
+
+/* kind: anchor (first image, nothing attached), sheet, world, scene, edit, ui
+   Fields: title, use (what it is for), file (no extension), kind, ratio, attach (what to attach), prompt, ok (true once approved) */
+const BOARD = [
+  { phase: "Make now", note: "Only what the MVP needs. Go in order: the next ones copy from the first.", groups: [
+    { name: "Style anchors", note: "Repeat these until you love them.", items: [
+      { title: "Hero from all sides", use: "The image you will attach to almost everything else.", file: "refs/hero-anchor", kind: "anchor", ratio: "16:9",
+        prompt: `Character turnaround sheet of ${HERO}. Four full-body views in one row, same scale, feet on the same line, not overlapping: front, three-quarter, side, back. Neutral pose, arms slightly away from the body.` }
+    ]}
+  ]},
+  { phase: "Later", note: "The prototype does not depend on these.", groups: [] }
+];
+/* ===== STOP EDITING HERE ===== */
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const KEY = "prompt-board:" + GAME;
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+const items = BOARD.flatMap(p => p.groups.flatMap(g => g.items));
+const isOk = i => saved[i.file] ?? !!i.ok;
+
+function build(i) {
+  const flat = i.kind === "anchor" || i.kind === "sheet" || i.kind === "world";
+  const view = i.kind === "world" ? VIEWS.world : flat ? VIEWS.sheet : "";
+  return [
+    [i.prompt, view].filter(Boolean).join(" "),
+    i.attach ? REF : "",
+    i.kind === "edit" ? "Change only what is described. Keep everything else exactly as it is." : STYLE,
+    i.kind === "edit" ? "" : RULES,
+    `${flat ? PLAIN : i.kind === "edit" ? "" : "Full image, edge to edge."} Aspect ratio ${i.ratio}. ${NOTEXT}`.trim()
+  ].filter(Boolean).join("\n\n");
+}
+function copy(text, button, label, pre) {
+  const show = t => { button.textContent = t; setTimeout(() => button.textContent = label, 2000); };
+  const old = () => {
+    const a = document.createElement("textarea");
+    a.value = text; a.style.position = "fixed"; a.style.opacity = "0";
+    document.body.append(a); a.select();
+    let done = false;
+    try { done = document.execCommand("copy"); } catch (e) {}
+    a.remove();
+    if (!done && pre) { pre.parentElement.open = true; getSelection().selectAllChildren(pre); }
+    show(done ? TEXT.copied : TEXT.manual);
+  };
+  if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => show(TEXT.copied), old); else old();
+}
+function counts() {
+  BOARD.forEach((p, n) => {
+    const all = p.groups.flatMap(g => g.items);
+    $("count" + n).textContent = all.length ? TEXT.count.replace("{a}", all.filter(isOk).length).replace("{b}", all.length) : "";
+  });
+}
+// Shows the picture by itself once it is saved with the card's file name.
+function loadImage(card, file) {
+  const types = ["png", "jpg", "jpeg", "webp"], img = new Image();
+  let n = 0;
+  img.alt = "";
+  img.onload = () => card.prepend(img);
+  img.onerror = () => { if (++n < types.length) img.src = `${file}.${types[n]}`; };
+  img.src = `${file}.${types[0]}`;
+}
+
+document.title = `${GAME}: ${TEXT.title}`;
+$("title").textContent = TEXT.title;
+$("intro").textContent = TEXT.intro;
+$("steps").innerHTML = TEXT.steps.map(s => `<li>${esc(s)}</li>`).join("");
+$("palTitle").textContent = TEXT.palette;
+$("pal").innerHTML = PALETTE.map(([n, c]) => `<div><i style="background:${esc(c)}"></i><span>${esc(n)}<br>${esc(c)}</span></div>`).join("");
+$("reportHelp").textContent = TEXT.reportHelp;
+$("report").textContent = TEXT.report;
+$("board").innerHTML = BOARD.map((p, a) => `<div class="phase"><div class="w"><h2>${esc(p.phase)}</h2><p>${esc(p.note)}</p><p><b id="count${a}"></b></p><nav>${p.groups.map((g, b) => `<a href="#g${a}-${b}">${esc(g.name)}</a>`).join("")}</nav></div></div>` +
+  p.groups.map((g, b) => `<section class="w" id="g${a}-${b}"><h2>${esc(g.name)}</h2><p>${esc(g.note || "")}</p><div class="grid">${g.items.map(i => {
+    const n = items.indexOf(i);
+    return `<article data-n="${n}"><h3>${esc(i.title)}</h3><p>${esc(i.use)}</p>${i.attach ? `<p><b>${esc(TEXT.attach)}:</b> ${esc(i.attach)}</p>` : ""}<p><b>${esc(TEXT.saveAs)}:</b> <code>${esc(i.file)}</code></p><button type="button">${esc(TEXT.copy)}</button><details><summary>${esc(TEXT.see)}</summary><pre>${esc(build(i))}</pre></details><label><input type="checkbox">${esc(TEXT.approved)}</label></article>`;
+  }).join("")}</div></section>`).join("")).join("");
+
+document.querySelectorAll("article").forEach(card => {
+  const i = items[card.dataset.n], box = card.querySelector("input"), button = card.querySelector("button");
+  box.checked = isOk(i);
+  card.classList.toggle("ok", box.checked);
+  box.onchange = () => {
+    saved[i.file] = box.checked;
+    try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+    card.classList.toggle("ok", box.checked);
+    counts();
+  };
+  button.onclick = () => copy(build(i), button, TEXT.copy, card.querySelector("pre"));
+  loadImage(card, i.file);
+});
+$("report").onclick = () => copy(items.filter(isOk).map(i => i.file).join("\n") || TEXT.none, $("report"), TEXT.report);
+counts();
+</script>
+</body>
+</html>
+```

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prompt board</title>
+<style>
+/* EDIT: use the game's own palette and font. Keep text readable. */
+:root{--bg:#22252e;--card:#2e323e;--deep:#191b22;--line:#4b5163;--ink:#f6f3ea;--soft:#c3c6d1;--accent:#f2c14e;--on-accent:#22252e;--ok:#2f4437;--font:system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--font)}
+.w{max-width:1160px;margin:auto;padding:0 max(16px,4vw)}
+header{background:var(--deep);padding:32px 0}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.1;margin:0}
+h2{font-size:clamp(23px,4vw,30px);line-height:1.15;margin:0}
+h3{font-size:18px;line-height:1.3;margin:0}
+p{margin:8px 0 0;max-width:66ch}ol{padding-left:22px;max-width:66ch}
+.phase{background:var(--deep);padding:26px 0;margin-top:40px}
+section{padding-top:32px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+nav a{display:flex;align-items:center;min-height:44px;padding:0 14px;border:2px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin-top:16px;align-items:start}
+article{background:var(--card);border-radius:14px;padding:18px}
+article.ok{background:var(--ok)}
+article img{display:block;width:100%;height:auto;border-radius:10px;margin-bottom:14px}
+article p{color:var(--soft);font-size:15px}
+article b{color:var(--ink)}
+code{overflow-wrap:anywhere}
+button{font:700 16px var(--font);min-height:48px;padding:0 18px;border:0;border-radius:10px;background:var(--accent);color:var(--on-accent);cursor:pointer}
+article button{width:100%;margin-top:14px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+summary{display:list-item;padding:10px 0;cursor:pointer;color:var(--accent)}
+pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 var(--font);background:var(--deep);border-radius:8px;padding:12px;user-select:text}
+label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+input{width:22px;height:22px;margin:0;accent-color:var(--accent);flex:none}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-top:16px}
+.pal i{display:block;height:56px;border-radius:10px;border:1px solid var(--line)}
+.pal span{display:block;font-size:14px;margin-top:4px}
+footer{padding:40px 0 56px}
+</style>
+</head>
+<body>
+<header><div class="w"><h1 id="title"></h1><p id="intro"></p><ol id="steps"></ol></div></header>
+<main id="board"></main>
+<section class="w"><h2 id="palTitle"></h2><div class="pal" id="pal"></div></section>
+<footer class="w"><p id="reportHelp"></p><p><button type="button" id="report"></button></p></footer>
+<script>
+/* ===== EDIT FROM HERE. Everything on screen is in the user's language; prompts stay in English. ===== */
+const GAME = "My game";
+const TEXT = {
+  title: "Visual library prompts",
+  intro: "The style is decided. Each card makes one image.",
+  steps: ["Copy the prompt from the next card.", "In your image generator, attach the image named in Attach.", "Save the result with the file name on the card, in this same folder.", "Like it? Mark it as approved. If not, tell the AI what bothers you."],
+  attach: "Attach", saveAs: "Save as", copy: "Copy prompt", copied: "Copied!", manual: "Select and copy below",
+  see: "See prompt", approved: "Approved image", count: "{a} of {b} approved", palette: "Palette",
+  reportHelp: "When you finish a group, copy the list and paste it in the conversation with the AI.",
+  report: "Copy approved list", none: "Nothing approved yet"
+};
+const PALETTE = [["Player", "#4A78B0"], ["Danger", "#D9263E"], ["Reward", "#F2CF5B"], ["Ground", "#9A6A45"]];
+
+// Fixed blocks, written once and added to every prompt of the matching kind.
+const STYLE = "Style: [technique, shapes, level of detail, outline, material]. Original design, not based on any existing game.";
+const RULES = "Color palette: [hex codes with roles]. [Color] is reserved for danger. Mood: [three words]. [Intensity limits]. Lighting: soft key light from the upper left.";
+const PLAIN = "Background: plain flat light gray #D8D8D8, no scenery, no cast shadow on the background, everything in sharp focus.";
+const NOTEXT = "No text, letters, numbers, labels, watermark or logo.";
+const REF = "Match the style, proportions, colors and level of detail of the attached image exactly.";
+const VIEWS = {
+  sheet: "Seen at eye level with no perspective distortion.",
+  world: "Seen from the game camera: [camera and angle]."
+};
+// Exact descriptions, reused word for word so characters stay the same.
+const HERO = "[hero: age, body, proportions in heads, face, clothing with colors, one striking trait]";
+
+/* kind: anchor (first image, nothing attached), sheet, world, scene, edit, ui
+   Fields: title, use (what it is for), file (no extension), kind, ratio, attach (what to attach), prompt, ok (true once approved) */
+const BOARD = [
+  { phase: "Make now", note: "Only what the MVP needs. Go in order: the next ones copy from the first.", groups: [
+    { name: "Style anchors", note: "Repeat these until you love them.", items: [
+      { title: "Hero from all sides", use: "The image you will attach to almost everything else.", file: "refs/hero-anchor", kind: "anchor", ratio: "16:9",
+        prompt: `Character turnaround sheet of ${HERO}. Four full-body views in one row, same scale, feet on the same line, not overlapping: front, three-quarter, side, back. Neutral pose, arms slightly away from the body.` }
+    ]}
+  ]},
+  { phase: "Later", note: "The prototype does not depend on these.", groups: [] }
+];
+/* ===== STOP EDITING HERE ===== */
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const KEY = "prompt-board:" + GAME;
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+const items = BOARD.flatMap(p => p.groups.flatMap(g => g.items));
+const isOk = i => saved[i.file] ?? !!i.ok;
+
+function build(i) {
+  const flat = i.kind === "anchor" || i.kind === "sheet" || i.kind === "world";
+  const view = i.kind === "world" ? VIEWS.world : flat ? VIEWS.sheet : "";
+  return [
+    [i.prompt, view].filter(Boolean).join(" "),
+    i.attach ? REF : "",
+    i.kind === "edit" ? "Change only what is described. Keep everything else exactly as it is." : STYLE,
+    i.kind === "edit" ? "" : RULES,
+    `${flat ? PLAIN : i.kind === "edit" ? "" : "Full image, edge to edge."} Aspect ratio ${i.ratio}. ${NOTEXT}`.trim()
+  ].filter(Boolean).join("\n\n");
+}
+function copy(text, button, label, pre) {
+  const show = t => { button.textContent = t; setTimeout(() => button.textContent = label, 2000); };
+  const old = () => {
+    const a = document.createElement("textarea");
+    a.value = text; a.style.position = "fixed"; a.style.opacity = "0";
+    document.body.append(a); a.select();
+    let done = false;
+    try { done = document.execCommand("copy"); } catch (e) {}
+    a.remove();
+    if (!done && pre) { pre.parentElement.open = true; getSelection().selectAllChildren(pre); }
+    show(done ? TEXT.copied : TEXT.manual);
+  };
+  if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => show(TEXT.copied), old); else old();
+}
+function counts() {
+  BOARD.forEach((p, n) => {
+    const all = p.groups.flatMap(g => g.items);
+    $("count" + n).textContent = all.length ? TEXT.count.replace("{a}", all.filter(isOk).length).replace("{b}", all.length) : "";
+  });
+}
+// Shows the picture by itself once it is saved with the card's file name.
+function loadImage(card, file) {
+  const types = ["png", "jpg", "jpeg", "webp"], img = new Image();
+  let n = 0;
+  img.alt = "";
+  img.onload = () => card.prepend(img);
+  img.onerror = () => { if (++n < types.length) img.src = `${file}.${types[n]}`; };
+  img.src = `${file}.${types[0]}`;
+}
+
+document.title = `${GAME}: ${TEXT.title}`;
+$("title").textContent = TEXT.title;
+$("intro").textContent = TEXT.intro;
+$("steps").innerHTML = TEXT.steps.map(s => `<li>${esc(s)}</li>`).join("");
+$("palTitle").textContent = TEXT.palette;
+$("pal").innerHTML = PALETTE.map(([n, c]) => `<div><i style="background:${esc(c)}"></i><span>${esc(n)}<br>${esc(c)}</span></div>`).join("");
+$("reportHelp").textContent = TEXT.reportHelp;
+$("report").textContent = TEXT.report;
+$("board").innerHTML = BOARD.map((p, a) => `<div class="phase"><div class="w"><h2>${esc(p.phase)}</h2><p>${esc(p.note)}</p><p><b id="count${a}"></b></p><nav>${p.groups.map((g, b) => `<a href="#g${a}-${b}">${esc(g.name)}</a>`).join("")}</nav></div></div>` +
+  p.groups.map((g, b) => `<section class="w" id="g${a}-${b}"><h2>${esc(g.name)}</h2><p>${esc(g.note || "")}</p><div class="grid">${g.items.map(i => {
+    const n = items.indexOf(i);
+    return `<article data-n="${n}"><h3>${esc(i.title)}</h3><p>${esc(i.use)}</p>${i.attach ? `<p><b>${esc(TEXT.attach)}:</b> ${esc(i.attach)}</p>` : ""}<p><b>${esc(TEXT.saveAs)}:</b> <code>${esc(i.file)}</code></p><button type="button">${esc(TEXT.copy)}</button><details><summary>${esc(TEXT.see)}</summary><pre>${esc(build(i))}</pre></details><label><input type="checkbox">${esc(TEXT.approved)}</label></article>`;
+  }).join("")}</div></section>`).join("")).join("");
+
+document.querySelectorAll("article").forEach(card => {
+  const i = items[card.dataset.n], box = card.querySelector("input"), button = card.querySelector("button");
+  box.checked = isOk(i);
+  card.classList.toggle("ok", box.checked);
+  box.onchange = () => {
+    saved[i.file] = box.checked;
+    try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+    card.classList.toggle("ok", box.checked);
+    counts();
+  };
+  button.onclick = () => copy(build(i), button, TEXT.copy, card.querySelector("pre"));
+  loadImage(card, i.file);
+});
+$("report").onclick = () => copy(items.filter(isOk).map(i => i.file).join("\n") || TEXT.none, $("report"), TEXT.report);
+counts();
+</script>
+</body>
+</html>
