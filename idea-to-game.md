@@ -695,7 +695,10 @@ Fill it in yourself and ask for approval. Save as `visual-library/BIBLE.md`.
 - Polygon and texture limits per asset type:
 
 ## Interface
-- Font, license and supported characters:
+- Title font (logo, headings) and license:
+- Text font (menus, dialogue, numbers) and license:
+- Sizes: title, heading, text, smallest allowed
+- Outline or shadow on text over the game:
 - Border thickness, corners, icons:
 
 ## Effects
@@ -715,7 +718,6 @@ Legibility rules:
 - **Silhouette:** paint everything black. Can you still tell who is who?
 - **Contrast:** player and threats stand out from the background in grayscale too.
 - Don't rely on color alone to inform: add shape or icon, for color-blind players.
-- **Font:** test the accents and special characters of every planned language. Many game fonts lack ã, ç, ñ or ß.
 
 Measurements by format:
 
@@ -726,6 +728,32 @@ Measurements by format:
 | 3D | 1 unit = 1 meter, orientation, scale applied before exporting to GLB |
 | HD-2D | Sprite pixels per unit, camera angle, how 3D light affects sprites |
 | Illustrated 2D | Source resolution, line thickness |
+
+### Choosing the fonts
+
+Two fonts are enough: one with personality for titles, one easy to read for everything else. A single family with several weights also works.
+
+1. Pick 3 pairs that fit the aesthetic. Starting points on Google Fonts:
+
+| Aesthetic | Title | Text |
+|---|---|---|
+| Cute, cartoon | Lilita One, Baloo 2 | Nunito |
+| Gothic, dark fantasy | UnifrakturCook, Cinzel | Alegreya Sans |
+| Pixel, retro | Press Start 2P | Pixelify Sans, VT323 |
+| Sci-fi, neon | Orbitron, Audiowide | Exo 2 |
+| Cozy, storybook | Fredoka, Chewy | Quicksand |
+| Minimalist | Outfit | Outfit |
+| Horror | Creepster, Special Elite | Source Sans 3 |
+
+2. Show them side by side in `visual-library/ui/fonts.html`, over the game's colors, using **real game text**: the title, a button, a line of dialogue, the score `0123456789` and a sentence full of accents in the user's language. The user picks by looking.
+3. Check before approving:
+   - **Characters:** accents and symbols of every planned language, such as ã, ç, ñ or ß. Many game fonts lack them, and Japanese, Chinese, Korean, Cyrillic or Arabic usually need a separate font.
+   - **Legibility:** `0` and `O`, `1`, `l` and `I` are distinct, at the smallest size on the smallest screen. About 16 px is a good minimum on web and mobile, more for games played from the sofa.
+   - **Numbers:** counters that change shouldn't wobble. Use same-width digits (`font-variant-numeric: tabular-nums`) when the font has them.
+   - **License:** it allows use inside a game, not only on websites or in images. Fonts on Google Fonts are open; "free for personal use" doesn't cover a commercial game. Save the license file with the font.
+4. Ship the font file with the game instead of loading it from the internet, so it works offline. In pixel art, use the font only at its native size or whole multiples.
+
+Decorative fonts stay in titles: gothic, horror and heavy pixel fonts tire the reader in dialogue.
 
 ## Step 3: Style anchors
 
@@ -803,7 +831,7 @@ visual-library/
 ├── logo/          # Placeholder, final, icon and cover
 ├── source/        # .blend, .psd, .aseprite, .vox
 ├── exports/       # Final files before entering the game
-└── ui/            # Icons, panels, cursors, HUD mockup
+└── ui/            # Fonts and licenses, icons, panels, cursors, HUD mockup
 ```
 
 Names: lowercase, no spaces or accents, `type_name_state_number`, such as `enemy_slime_walk_01.png`.
@@ -818,7 +846,7 @@ A gate is a stopping point: no approval, no passage. Include the sound direction
 - [ ] Anchors approved, including the scene with HUD
 - [ ] Player and danger readable at real size and in grayscale
 - [ ] Scale, pivot and file format defined
-- [ ] Font shows every character of the planned languages
+- [ ] Title and text fonts chosen, licensed and showing every character of the planned languages
 - [ ] Placeholder logo done
 - [ ] Sound direction approved
 - [ ] One test asset went all the way: created, exported and opened in the engine
