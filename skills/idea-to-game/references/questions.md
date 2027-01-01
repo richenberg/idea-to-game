@@ -15,23 +15,33 @@
 
 **4. Platform.** Browser, PC, mobile or console. Recommend browser for experiments and jams: sharing is just a link.
 
+**★ 5. Languages.** In which languages will players read the game? This is separate from the language of this conversation.
+1. **The user's language only:** right for learning, a local jam or a local audience.
+2. **The user's language and English:** recommend for a public or commercial release.
+3. **English only:** simplest way to reach more people, if they can review the text.
+4. **More languages:** decide after launch, based on where players come from. Prepare for it now.
+
+- Whatever the answer, prepare the code for translation from the start; see `tech.md`. Adding it later means hunting for text across the whole project.
+- Suggest symbols and icons where they are clear: less text means less to translate.
+- Story-heavy games: warn that every line multiplies by the number of languages.
+
 ## Stage 2: Feeling
 
-**★ 5. What should the player feel?** Tension, calm, power, curiosity, laughter, fear, affection. Pick one main feeling; it breaks ties in later decisions.
+**★ 6. What should the player feel?** Tension, calm, power, curiosity, laughter, fear, affection. Pick one main feeling; it breaks ties in later decisions.
 
-**6. Tone and mood.** Dark, gothic, cheerful, melancholic, absurd, cozy. Also suggest one unexpected contrast, such as cute with horror.
+**7. Tone and mood.** Dark, gothic, cheerful, melancholic, absurd, cozy. Also suggest one unexpected contrast, such as cute with horror.
 
-**7. References.** Two or three games, films or places, and **what exactly** they like about each. Borrow the feeling or the mechanic; don't copy characters, names or art.
+**8. References.** Two or three games, films or places, and **what exactly** they like about each. Borrow the feeling or the mechanic; don't copy characters, names or art.
 
-**8. World.** Where, when and at what scale. Suggest something that fits the tone and is cheap to build: one well-made place beats ten empty ones.
+**9. World.** Where, when and at what scale. Suggest something that fits the tone and is cheap to build: one well-made place beats ten empty ones.
 
-**9. Protagonist.** Who they are, what they want and what stands in the way. Skip for abstract games.
+**10. Protagonist.** Who they are, what they want and what stands in the way. Skip for abstract games.
 
-**★ 10. What is the game NOT?** Suggest three limits that protect the scope, such as "no multiplayer", "no open world", "no long story".
+**★ 11. What is the game NOT?** Suggest three limits that protect the scope, such as "no multiplayer", "no open world", "no long story".
 
 ## Stage 3: Gameplay
 
-**★ 11. Camera.** Recommend based on genre, time and art skills.
+**★ 12. Camera.** Recommend based on genre, time and art skills.
 
 | Camera | Fits | Cost |
 |---|---|---|
@@ -42,28 +52,28 @@
 | Third person | Adventure, 3D action | High: camera and animation |
 | First person | Horror, FPS, exploration | Medium to high: environments |
 
-**★ 12. 30-second loop.** What does the player repeat constantly? Write it as action → reaction → reward → reason to repeat. Propose 2 or 3 versions.
+**★ 13. 30-second loop.** What does the player repeat constantly? Write it as action → reaction → reward → reason to repeat. Propose 2 or 3 versions.
 - Test: would it be fun with gray cubes, no story and no art? If not, improve it before moving on.
 
-**13. Long loop.** What changes after 10 minutes, 1 hour and 1 week? For a jam, 10 minutes is enough.
+**14. Long loop.** What changes after 10 minutes, 1 hour and 1 week? For a jam, 10 minutes is enough.
 
-**★ 14. Risk and punishment.** What can the player lose, and what do they gain by taking risks?
+**★ 15. Risk and punishment.** What can the player lose, and what do they gain by taking risks?
 - Cozy: no defeat; the cost is time or opportunity.
 - Action: restart within seconds.
 - Roguelike: lose the run, keep knowledge or upgrades.
 - Horror: lose resources or safety. Dying too often kills the fear.
 
-**★ 15. Twist.** What is the single change from similar games? Propose three, each altering **one rule** of the genre rather than just the theme.
+**★ 16. Twist.** What is the single change from similar games? Propose three, each altering **one rule** of the genre rather than just the theme.
 
-**16. How it teaches and how it ends.** Suggest teaching through the first level, with no wall of text. Define victory, defeat or end of session.
+**17. How it teaches and how it ends.** Suggest teaching through the first level, with no wall of text. Define victory, defeat or end of session.
 
 **Modules.** Open `modules.md` and use only what matches the genre.
 
 ## Stage 4: Look and scope
 
-**★ 17. Team and time.** Solo or with whom? How many **real** hours per week? What can they already do?
+**★ 18. Team and time.** Solo or with whom? How many **real** hours per week? What can they already do?
 
-**★ 18. Art technique.** How is the art made? Recommend based on camera, tone and skills.
+**★ 19. Art technique.** How is the art made? Recommend based on camera, tone and skills.
 
 | Style | Good when | Watch out |
 |---|---|---|
@@ -78,7 +88,7 @@
 - "I want it to look like [famous game]": identify the appeal (proportion, color, light) and propose an original version.
 - Realistic and solo: disagree and offer stylized with good lighting.
 
-**★ 19. Aesthetic.** What should it look like? Technique and aesthetic are separate choices: pixel art can be gothic or candy-colored. Offer 3 or 4 that fit the tone, and show images or color samples when you can.
+**★ 20. Aesthetic.** What should it look like? Technique and aesthetic are separate choices: pixel art can be gothic or candy-colored. Offer 3 or 4 that fit the tone, and show images or color samples when you can.
 
 | Aesthetic | Usually brings |
 |---|---|
@@ -95,7 +105,7 @@
 - Ask for one thing they do **not** want to see.
 - This is a starting point; the Visual Library turns it into 3 concrete directions.
 
-**★ 20. Intensity.** How far do violence, gore and scares go? Skip if the game clearly has none.
+**★ 21. Intensity.** How far do violence, gore and scares go? Skip if the game clearly has none.
 1. **None:** enemies vanish or fall asleep.
 2. **Cartoon:** stars, smoke, colored splashes.
 3. **Moderate:** some blood, no detail.
@@ -105,9 +115,9 @@
 - Explain that gore and other mature content raise the age rating and may limit stores, ads and videos. Check the current rules.
 - If gore is central, suggest an option to reduce it.
 
-**★ 21. MVP.** The smallest version that already shows the fun: one level, one enemy, one full cycle. Propose it yourself and list everything left out under "later".
+**★ 22. MVP.** The smallest version that already shows the fun: one level, one enemy, one full cycle. Propose it yourself and list everything left out under "later".
 
-**22. Budget and assets.** What will be made, bought, AI-generated or taken from free packs. Remind them to keep the license of every item.
+**23. Budget and assets.** What will be made, bought, AI-generated or taken from free packs. Remind them to keep the license of every item.
 
 **Feasibility check.** Add up honest estimates for the MVP, double them and divide by weekly hours. If it exceeds the deadline, or about 3 months for a first game, cut before continuing and show what you would cut.
 

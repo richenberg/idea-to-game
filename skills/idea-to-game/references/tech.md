@@ -83,6 +83,7 @@ my-game/
 │   ├── game/              # Rules: player, enemies, levels
 │   ├── render/            # Scene, camera, light, effects
 │   ├── ui/                # Menus and HUD
+│   ├── locales/           # Game text, one file per language
 │   └── config/            # Balancing numbers
 ├── tests/
 ├── .env.example
@@ -100,9 +101,30 @@ In Godot, Unity or Unreal, follow the engine's convention and keep `_docs/`, `vi
 - Movement based on time, not frames, so fast PCs don't speed the game up.
 - Physics on a fixed timestep.
 - Dispose of unused geometry, materials and textures: Three.js doesn't do it for you.
-- Text shown to players in one place, ready for translation.
+- No text written directly in the code: see "Languages and translation".
 - Tests for rules that break easily: damage, economy, saving.
 - No library for something a few lines can solve.
+
+## Languages and translation
+
+Set this up in the prototype, even with a single language. It costs minutes now and days later.
+
+- One file per language, such as `src/locales/en.json` and `pt-BR.json`, with the same keys: `"menu.play": "Play"`. In Godot, Unity or Unreal, use the engine's own localization system.
+- One small function fetches text by key. If a translation is missing, show the main language and log a warning, never an empty space.
+- Whole sentences with placeholders, `"Wave {number}"`, never glued pieces: word order changes between languages. Handle plurals separately.
+- Start in the player's system or browser language when available, and offer a language option in the settings. Save the choice.
+- Leave about 30% extra room in buttons and panels, and let text wrap. Short English words often grow a lot in other languages.
+- No text inside images. The logo is the usual exception.
+- Format numbers and dates for the language, with `Intl` on the web.
+
+**Translating**
+1. Translate only after the text is stable. During the prototype, one language is enough.
+2. Give context with each line: who speaks, where it appears, character limit, tone. Use the names in `GLOSSARY.md`.
+3. You can write the first version. Say plainly that jokes, puns and dialogue need a native speaker's review, especially in a paid game.
+4. Play through the game in each language, looking for cut text, missing characters and untranslated lines.
+5. Translate the store page too. It is short, and it helps players find the game.
+
+Voice acting multiplies cost per language: recommend one voice language, or none, with subtitles.
 
 ## Performance
 

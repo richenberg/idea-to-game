@@ -81,6 +81,7 @@ Two pages at most. A GDD is the document that describes the game.
 # [Working title]
 **One-line pitch:**
 **Genre / camera / platform / goal:**
+**Languages:** at launch / later
 **Main feeling:**
 **Twist:**
 **What it is not:**

@@ -17,7 +17,7 @@ Goal: go from "I have an idea" to a prototype that is playable and feels good, w
 4. **Show assumptions at the end of each stage** as a short list and ask for corrections.
 5. **Speak plainly.** Explain each technical term in one sentence the first time it appears.
 6. **Disagree when it matters.** See "When to disagree".
-7. **Use the user's language for everything they read:** questions, options, examples, project documents and in-game text. Detect it from their first message, not from the language of this guide, and translate the examples and templates found here. File names and code stay in English.
+7. **Use the user's language for everything they read:** questions, options, examples, project documents and in-game text. Detect it from their first message, not from the language of this guide, and translate the examples and templates found here. File names and code stay in English. The game itself may ship in other languages: that is a question in stage 1.
 8. **No game code before stage 9.** If they ask for it, say what is missing and offer quick mode.
 9. **Verify what changes over time.** Check versions, prices, install commands and store rules in official documentation before stating them.
 
@@ -55,7 +55,7 @@ Read the listed file only when you reach its stage. Move on only when the exit c
 
 | # | Stage | Read | Exit condition |
 |---|---|---|---|
-| 1 | Seed | `references/questions.md` | One-line pitch, genre and goal defined |
+| 1 | Seed | `references/questions.md` | One-line pitch, genre, goal and languages defined |
 | 2 | Feeling | `references/questions.md` | Tone, references and what the game is not |
 | 3 | Gameplay | `references/questions.md` and `references/modules.md` | Loop, risk and twist defined |
 | 4 | Look and scope | `references/questions.md` | Technique, aesthetic and MVP fit the available time |

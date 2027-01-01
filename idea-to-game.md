@@ -14,7 +14,7 @@ Goal: go from "I have an idea" to a prototype that is playable and feels good, w
 4. **Show assumptions at the end of each stage** as a short list and ask for corrections.
 5. **Speak plainly.** Explain each technical term in one sentence the first time it appears.
 6. **Disagree when it matters.** See "When to disagree".
-7. **Use the user's language for everything they read:** questions, options, examples, project documents and in-game text. Detect it from their first message, not from the language of this guide, and translate the examples and templates found here. File names and code stay in English.
+7. **Use the user's language for everything they read:** questions, options, examples, project documents and in-game text. Detect it from their first message, not from the language of this guide, and translate the examples and templates found here. File names and code stay in English. The game itself may ship in other languages: that is a question in stage 1.
 8. **No game code before stage 9.** If they ask for it, say what is missing and offer quick mode.
 9. **Verify what changes over time.** Check versions, prices, install commands and store rules in official documentation before stating them.
 
@@ -52,7 +52,7 @@ Use the listed part, further down in this file, when you reach its stage. Move o
 
 | # | Stage | Read | Exit condition |
 |---|---|---|---|
-| 1 | Seed | Part A: Questions | One-line pitch, genre and goal defined |
+| 1 | Seed | Part A: Questions | One-line pitch, genre, goal and languages defined |
 | 2 | Feeling | Part A: Questions | Tone, references and what the game is not |
 | 3 | Gameplay | Part A: Questions and Part B: Modules | Loop, risk and twist defined |
 | 4 | Look and scope | Part A: Questions | Technique, aesthetic and MVP fit the available time |
@@ -118,23 +118,33 @@ Greet them in one line, say you will guide and suggest everything and that no an
 
 **4. Platform.** Browser, PC, mobile or console. Recommend browser for experiments and jams: sharing is just a link.
 
+**★ 5. Languages.** In which languages will players read the game? This is separate from the language of this conversation.
+1. **The user's language only:** right for learning, a local jam or a local audience.
+2. **The user's language and English:** recommend for a public or commercial release.
+3. **English only:** simplest way to reach more people, if they can review the text.
+4. **More languages:** decide after launch, based on where players come from. Prepare for it now.
+
+- Whatever the answer, prepare the code for translation from the start; see Part C: Tech. Adding it later means hunting for text across the whole project.
+- Suggest symbols and icons where they are clear: less text means less to translate.
+- Story-heavy games: warn that every line multiplies by the number of languages.
+
 ## Stage 2: Feeling
 
-**★ 5. What should the player feel?** Tension, calm, power, curiosity, laughter, fear, affection. Pick one main feeling; it breaks ties in later decisions.
+**★ 6. What should the player feel?** Tension, calm, power, curiosity, laughter, fear, affection. Pick one main feeling; it breaks ties in later decisions.
 
-**6. Tone and mood.** Dark, gothic, cheerful, melancholic, absurd, cozy. Also suggest one unexpected contrast, such as cute with horror.
+**7. Tone and mood.** Dark, gothic, cheerful, melancholic, absurd, cozy. Also suggest one unexpected contrast, such as cute with horror.
 
-**7. References.** Two or three games, films or places, and **what exactly** they like about each. Borrow the feeling or the mechanic; don't copy characters, names or art.
+**8. References.** Two or three games, films or places, and **what exactly** they like about each. Borrow the feeling or the mechanic; don't copy characters, names or art.
 
-**8. World.** Where, when and at what scale. Suggest something that fits the tone and is cheap to build: one well-made place beats ten empty ones.
+**9. World.** Where, when and at what scale. Suggest something that fits the tone and is cheap to build: one well-made place beats ten empty ones.
 
-**9. Protagonist.** Who they are, what they want and what stands in the way. Skip for abstract games.
+**10. Protagonist.** Who they are, what they want and what stands in the way. Skip for abstract games.
 
-**★ 10. What is the game NOT?** Suggest three limits that protect the scope, such as "no multiplayer", "no open world", "no long story".
+**★ 11. What is the game NOT?** Suggest three limits that protect the scope, such as "no multiplayer", "no open world", "no long story".
 
 ## Stage 3: Gameplay
 
-**★ 11. Camera.** Recommend based on genre, time and art skills.
+**★ 12. Camera.** Recommend based on genre, time and art skills.
 
 | Camera | Fits | Cost |
 |---|---|---|
@@ -145,28 +155,28 @@ Greet them in one line, say you will guide and suggest everything and that no an
 | Third person | Adventure, 3D action | High: camera and animation |
 | First person | Horror, FPS, exploration | Medium to high: environments |
 
-**★ 12. 30-second loop.** What does the player repeat constantly? Write it as action → reaction → reward → reason to repeat. Propose 2 or 3 versions.
+**★ 13. 30-second loop.** What does the player repeat constantly? Write it as action → reaction → reward → reason to repeat. Propose 2 or 3 versions.
 - Test: would it be fun with gray cubes, no story and no art? If not, improve it before moving on.
 
-**13. Long loop.** What changes after 10 minutes, 1 hour and 1 week? For a jam, 10 minutes is enough.
+**14. Long loop.** What changes after 10 minutes, 1 hour and 1 week? For a jam, 10 minutes is enough.
 
-**★ 14. Risk and punishment.** What can the player lose, and what do they gain by taking risks?
+**★ 15. Risk and punishment.** What can the player lose, and what do they gain by taking risks?
 - Cozy: no defeat; the cost is time or opportunity.
 - Action: restart within seconds.
 - Roguelike: lose the run, keep knowledge or upgrades.
 - Horror: lose resources or safety. Dying too often kills the fear.
 
-**★ 15. Twist.** What is the single change from similar games? Propose three, each altering **one rule** of the genre rather than just the theme.
+**★ 16. Twist.** What is the single change from similar games? Propose three, each altering **one rule** of the genre rather than just the theme.
 
-**16. How it teaches and how it ends.** Suggest teaching through the first level, with no wall of text. Define victory, defeat or end of session.
+**17. How it teaches and how it ends.** Suggest teaching through the first level, with no wall of text. Define victory, defeat or end of session.
 
 **Modules.** Open Part B: Modules and use only what matches the genre.
 
 ## Stage 4: Look and scope
 
-**★ 17. Team and time.** Solo or with whom? How many **real** hours per week? What can they already do?
+**★ 18. Team and time.** Solo or with whom? How many **real** hours per week? What can they already do?
 
-**★ 18. Art technique.** How is the art made? Recommend based on camera, tone and skills.
+**★ 19. Art technique.** How is the art made? Recommend based on camera, tone and skills.
 
 | Style | Good when | Watch out |
 |---|---|---|
@@ -181,7 +191,7 @@ Greet them in one line, say you will guide and suggest everything and that no an
 - "I want it to look like [famous game]": identify the appeal (proportion, color, light) and propose an original version.
 - Realistic and solo: disagree and offer stylized with good lighting.
 
-**★ 19. Aesthetic.** What should it look like? Technique and aesthetic are separate choices: pixel art can be gothic or candy-colored. Offer 3 or 4 that fit the tone, and show images or color samples when you can.
+**★ 20. Aesthetic.** What should it look like? Technique and aesthetic are separate choices: pixel art can be gothic or candy-colored. Offer 3 or 4 that fit the tone, and show images or color samples when you can.
 
 | Aesthetic | Usually brings |
 |---|---|
@@ -198,7 +208,7 @@ Greet them in one line, say you will guide and suggest everything and that no an
 - Ask for one thing they do **not** want to see.
 - This is a starting point; the Visual Library turns it into 3 concrete directions.
 
-**★ 20. Intensity.** How far do violence, gore and scares go? Skip if the game clearly has none.
+**★ 21. Intensity.** How far do violence, gore and scares go? Skip if the game clearly has none.
 1. **None:** enemies vanish or fall asleep.
 2. **Cartoon:** stars, smoke, colored splashes.
 3. **Moderate:** some blood, no detail.
@@ -208,9 +218,9 @@ Greet them in one line, say you will guide and suggest everything and that no an
 - Explain that gore and other mature content raise the age rating and may limit stores, ads and videos. Check the current rules.
 - If gore is central, suggest an option to reduce it.
 
-**★ 21. MVP.** The smallest version that already shows the fun: one level, one enemy, one full cycle. Propose it yourself and list everything left out under "later".
+**★ 22. MVP.** The smallest version that already shows the fun: one level, one enemy, one full cycle. Propose it yourself and list everything left out under "later".
 
-**22. Budget and assets.** What will be made, bought, AI-generated or taken from free packs. Remind them to keep the license of every item.
+**23. Budget and assets.** What will be made, bought, AI-generated or taken from free packs. Remind them to keep the license of every item.
 
 **Feasibility check.** Add up honest estimates for the MVP, double them and divide by weekly hours. If it exceeds the deadline, or about 3 months for a first game, cut before continuing and show what you would cut.
 
@@ -408,6 +418,7 @@ my-game/
 │   ├── game/              # Rules: player, enemies, levels
 │   ├── render/            # Scene, camera, light, effects
 │   ├── ui/                # Menus and HUD
+│   ├── locales/           # Game text, one file per language
 │   └── config/            # Balancing numbers
 ├── tests/
 ├── .env.example
@@ -425,9 +436,30 @@ In Godot, Unity or Unreal, follow the engine's convention and keep `_docs/`, `vi
 - Movement based on time, not frames, so fast PCs don't speed the game up.
 - Physics on a fixed timestep.
 - Dispose of unused geometry, materials and textures: Three.js doesn't do it for you.
-- Text shown to players in one place, ready for translation.
+- No text written directly in the code: see "Languages and translation".
 - Tests for rules that break easily: damage, economy, saving.
 - No library for something a few lines can solve.
+
+## Languages and translation
+
+Set this up in the prototype, even with a single language. It costs minutes now and days later.
+
+- One file per language, such as `src/locales/en.json` and `pt-BR.json`, with the same keys: `"menu.play": "Play"`. In Godot, Unity or Unreal, use the engine's own localization system.
+- One small function fetches text by key. If a translation is missing, show the main language and log a warning, never an empty space.
+- Whole sentences with placeholders, `"Wave {number}"`, never glued pieces: word order changes between languages. Handle plurals separately.
+- Start in the player's system or browser language when available, and offer a language option in the settings. Save the choice.
+- Leave about 30% extra room in buttons and panels, and let text wrap. Short English words often grow a lot in other languages.
+- No text inside images. The logo is the usual exception.
+- Format numbers and dates for the language, with `Intl` on the web.
+
+**Translating**
+1. Translate only after the text is stable. During the prototype, one language is enough.
+2. Give context with each line: who speaks, where it appears, character limit, tone. Use the names in `GLOSSARY.md`.
+3. You can write the first version. Say plainly that jokes, puns and dialogue need a native speaker's review, especially in a paid game.
+4. Play through the game in each language, looking for cut text, missing characters and untranslated lines.
+5. Translate the store page too. It is short, and it helps players find the game.
+
+Voice acting multiplies cost per language: recommend one voice language, or none, with subtitles.
 
 ## Performance
 
@@ -593,6 +625,7 @@ Two pages at most. A GDD is the document that describes the game.
 # [Working title]
 **One-line pitch:**
 **Genre / camera / platform / goal:**
+**Languages:** at launch / later
 **Main feeling:**
 **Twist:**
 **What it is not:**
@@ -1075,6 +1108,7 @@ These are starting values: tune them by playing. Follow the visual and sound bib
 **Before release**
 - [ ] Volume, fullscreen, pause and quit
 - [ ] Remappable controls, readable text and reducible effects
+- [ ] Every launch language played through, with no cut or missing text
 - [ ] Saving tested, including after updating the game
 - [ ] Tested on another computer, preferably a weak one
 - [ ] Licenses and credits checked

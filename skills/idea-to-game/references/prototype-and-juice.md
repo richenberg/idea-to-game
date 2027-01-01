@@ -83,6 +83,7 @@ These are starting values: tune them by playing. Follow the visual and sound bib
 **Before release**
 - [ ] Volume, fullscreen, pause and quit
 - [ ] Remappable controls, readable text and reducible effects
+- [ ] Every launch language played through, with no cut or missing text
 - [ ] Saving tested, including after updating the game
 - [ ] Tested on another computer, preferably a weak one
 - [ ] Licenses and credits checked
