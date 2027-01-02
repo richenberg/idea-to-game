@@ -14,6 +14,7 @@ PARTS = {
     "prompt-board": "Part G: Prompt board",
     "audio": "Part H: Sound",
     "prototype-and-juice": "Part I: Prototype and juice",
+    "beauty-pass": "Part J: Beauty pass",
 }
 INTRO = (
     "# Idea to Game\n\n> **How to use:** attach this file to an AI conversation and write: "
@@ -33,13 +34,13 @@ for name, title in PARTS.items():
     sections.append(re.sub(r"\A# .*\n", f"# {title}\n", text))
 
 template = (SKILL / "assets" / "prompt-board.html").read_text(encoding="utf-8")
-sections.append(f"# Part J: Prompt board template\n\n```html\n{template.strip()}\n```")
+sections.append(f"# Part K: Prompt board template\n\n```html\n{template.strip()}\n```")
 
 result = "\n\n---\n\n".join(s.strip() for s in sections) + "\n"
 for name, title in PARTS.items():
     result = result.replace(f"`references/{name}.md`", title).replace(f"`{name}.md`", title)
 result = result.replace(
-    "Copy `assets/prompt-board.html` from this skill", "Copy the template in Part J of this file"
+    "Copy `assets/prompt-board.html` from this skill", "Copy the template in Part K of this file"
 )
 (ROOT / "idea-to-game.md").write_text(result, encoding="utf-8")
 print(f"idea-to-game.md: {len(result.split())} words")

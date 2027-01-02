@@ -27,7 +27,7 @@ Then type `/idea-to-game`, or just say "I want to make a game".
 3. **Documentation:** short GDD, a grill session to find holes, and decision records
 4. **Visual Library and sound:** palette, style anchors, HUD, logo, sound direction and a page of ready-to-copy image prompts
 5. **Prototype:** ugly on purpose, to find out whether it's fun
-6. **Juice and production:** impact, sound and motion, then small tasks
+6. **Juice and production:** impact, sound and motion, then small tasks, with an optional beauty pass for 3D games
 
 There is a full mode, a quick mode for jams, and a rescue mode for games you already started.
 

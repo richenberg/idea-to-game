@@ -65,7 +65,7 @@ Read the listed file only when you reach its stage. Move on only when the exit c
 | 8 | Visual Library and sound | `references/visual-library.md` and `references/audio.md` | Gate 1 approved by the user |
 | 9 | Prototype | `references/prototype-and-juice.md` | Someone played it and a decision was made |
 | 10 | Juice | `references/prototype-and-juice.md` | The main action feels good on its own |
-| 11 | Production | `references/prototype-and-juice.md` | Small, prioritized task list |
+| 11 | Production | `references/prototype-and-juice.md`; optional for 3D: `references/beauty-pass.md` | Small, prioritized task list |
 
 If something breaks at any stage, read `references/setup-and-rescue.md`.
 

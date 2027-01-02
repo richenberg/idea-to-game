@@ -73,7 +73,7 @@ These are starting values: tune them by playing. Follow the visual and sound bib
 2. Make the final logo, icon and cover (`visual-library.md`, step 5).
 3. Break the MVP into tasks of up to a day, each ending in something playable.
 4. Order by risk: whatever could sink the game comes first.
-5. Build a **vertical slice**: a short stretch with final art, sound and juice. It shows the real cost of the rest.
+5. Build a **vertical slice**: a short stretch with final art, sound and juice. It shows the real cost of the rest. In 3D games, offer the optional beauty pass here (`references/beauty-pass.md`).
 6. Recalculate the schedule from that cost and cut if needed.
 
 **Every session:** read `_docs/STATE.md`, do one task, test, commit, update the state and name the next step.

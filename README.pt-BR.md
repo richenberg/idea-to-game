@@ -27,7 +27,7 @@ Depois digite `/idea-to-game` ou diga "quero criar um jogo".
 3. **Documentação:** GDD curto, sessão de grill para achar furos e registro de decisões
 4. **Visual Library e som:** paleta, âncoras de estilo, HUD, logo, direção de som e uma página de prompts de imagem prontos para copiar
 5. **Protótipo:** feio de propósito, para descobrir se diverte
-6. **Juice e produção:** impacto, som e movimento, depois tarefas pequenas
+6. **Juice e produção:** impacto, som e movimento, depois tarefas pequenas, com uma sessão de beleza opcional para jogos 3D
 
 Há um modo completo, um rápido para jams e um de resgate para jogos já começados.
 
